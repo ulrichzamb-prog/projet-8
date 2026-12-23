@@ -7,7 +7,7 @@ import { ToastContainer } from './components/Toast';
 import { TerminalLoginScreen } from './components/TerminalLoginScreen';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
-// Pages principales & vues
+// Pages principales & vues SaaS
 import { AchatCreditView } from './pages/AchatCreditView';
 import { BoiteAOutilsView } from './pages/BoiteAOutilsView';
 import { FlashCompteProV2View } from './pages/FlashCompteProV2View';
@@ -131,6 +131,16 @@ const TopNavBar: React.FC = () => {
           >
             Contact & Support
           </Link>
+          <div className="pt-2">
+            <Link
+              to="/tableau-de-bord"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full py-2 bg-[#00ff00] text-black font-extrabold flex items-center justify-center gap-1"
+            >
+              <span>Console OS</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       )}
     </header>
@@ -138,73 +148,64 @@ const TopNavBar: React.FC = () => {
 };
 
 const DashboardLayout: React.FC = () => {
-  const { currentPage, isAuthenticated } = useSupabase();
-  const [mobileSidebarOpen, setMobileSidebarOpen] = React.useState(false);
+  const { isLocked, currentPage, setSidebarMobileOpen } = useSupabase();
 
-  if (!isAuthenticated) {
+  if (isLocked) {
     return <TerminalLoginScreen />;
   }
 
-  const renderCurrentView = () => {
-    switch (currentPage) {
-      case 'achat-credit':
-        return <AchatCreditView />;
-      case 'boite-a-outils':
-        return <BoiteAOutilsView />;
-      case 'tool-flash-compte-v2':
-        return <FlashCompteProV2View />;
-      case 'tool-sms-pro':
-        return <SmsProView />;
-      case 'tool-mail-flash-pro':
-        return <MailFlashProView />;
-      case 'tool-mail-pro-prive':
-        return <MailProPriveView />;
-      case 'tool-flash-compte-v1':
-        return <FlashCompteV1View />;
-      case 'tool-code-coupon':
-        return <CodeCouponView />;
-      case 'tool-verify-iban':
-        return <VerifyIbanView />;
-      case 'tool-verify-email':
-        return <VerifyEmailView />;
-      case 'tool-verify-phone':
-        return <VerifyPhoneView />;
-      case 'tool-mail-extractor':
-        return <MailExtractorView />;
-      case 'tool-verify-website':
-        return <WebsiteVerifierView />;
-      case 'tool-url-shortener':
-        return <UrlShortenerView />;
-      case 'tool-crypto-usdt':
-        return <CryptoUsdtView />;
-      case 'tool-emailing-masse':
-        return <EmailingMasseView />;
-      case 'tool-virtual-numbers':
-        return <VirtualNumbersView />;
-      case 'tool-virtual-cards':
-        return <VirtualCardsView />;
-      case 'tarifs-flexibles':
-        return <TarifsFlexiblesView />;
-      case 'notifications':
-        return <NotificationsView />;
-      case 'mon-compte':
-        return <MonCompteView />;
-      case 'p-affiliation':
-        return <AffiliationView />;
-      default:
-        return <AchatCreditView />;
-    }
-  };
-
   return (
-    <div className="flex flex-1 min-h-[calc(100vh-60px)]">
-      <Sidebar mobileOpen={mobileSidebarOpen} setMobileOpen={setMobileSidebarOpen} />
-      <div className="lg:pl-72 flex flex-col flex-1 min-w-0 bg-[#000000]">
-        <Header onToggleMobile={() => setMobileSidebarOpen((prev) => !prev)} />
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          {renderCurrentView()}
+    <div className="flex h-screen bg-[#000000] text-slate-100 overflow-hidden font-mono selection:bg-[#00ff00] selection:text-black">
+      {/* Sidebar navigation */}
+      <Sidebar />
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <Header onToggleMobile={() => setSidebarMobileOpen((prev: boolean) => !prev)} />
+
+        <main className="flex-1 overflow-y-auto bg-[#000000] p-4 sm:p-6 lg:p-8">
+          <div className="max-w-7xl mx-auto">
+            {currentPage === 'achat-credit' && <AchatCreditView />}
+            {currentPage === 'boite-a-outils' && <BoiteAOutilsView />}
+            {currentPage === 'tool-flash-compte-v2' && <FlashCompteProV2View />}
+            {currentPage === 'tool-sms-pro' && <SmsProView />}
+            {currentPage === 'tool-mail-flash-pro' && <MailFlashProView />}
+            {currentPage === 'tool-mail-pro-prive' && <MailProPriveView />}
+            {currentPage === 'tool-flash-compte-v1' && <FlashCompteV1View />}
+            {currentPage === 'tool-code-coupon' && <CodeCouponView />}
+            {currentPage === 'tool-verify-iban' && <VerifyIbanView />}
+            {currentPage === 'tool-verify-email' && <VerifyEmailView />}
+            {currentPage === 'tool-verify-phone' && <VerifyPhoneView />}
+            {currentPage === 'tool-mail-extractor' && <MailExtractorView />}
+            {currentPage === 'tool-verify-website' && <WebsiteVerifierView />}
+            {currentPage === 'tool-url-shortener' && <UrlShortenerView />}
+            {currentPage === 'tool-crypto-usdt' && <CryptoUsdtView />}
+            {currentPage === 'tool-emailing-masse' && <EmailingMasseView />}
+            {currentPage === 'tool-virtual-numbers' && <VirtualNumbersView />}
+            {currentPage === 'tool-virtual-cards' && <VirtualCardsView />}
+            {currentPage === 'tarifs-flexibles' && <TarifsFlexiblesView />}
+            {currentPage === 'notifications' && <NotificationsView />}
+            {currentPage === 'mon-compte' && <MonCompteView />}
+            {currentPage === 'p-affiliation' && <AffiliationView />}
+          </div>
         </main>
       </div>
+
+      <ToastContainer />
+    </div>
+  );
+};
+
+export const AppContent: React.FC = () => {
+  return (
+    <div className="min-h-screen bg-[#000000] text-slate-100 flex flex-col font-mono selection:bg-[#00ff00] selection:text-black">
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/tableau-de-bord/*" element={<DashboardLayout />} />
+        <Route path="/fonctionnalites" element={<FeaturesPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
     </div>
   );
 };
@@ -213,30 +214,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <SupabaseProvider>
-        <div className="min-h-screen bg-[#000000] text-slate-100 flex flex-col font-mono selection:bg-[#00ff00] selection:text-black">
-          <TopNavBar />
-          <div className="flex-1 flex flex-col">
-            <Routes>
-              <Route path="/" element={<div className="p-4 sm:p-8"><HomePage /></div>} />
-              <Route path="/tableau-de-bord" element={<DashboardLayout />} />
-              <Route path="/fonctionnalites" element={<div className="p-4 sm:p-8"><FeaturesPage /></div>} />
-              <Route path="/contact" element={<div className="p-4 sm:p-8"><ContactPage /></div>} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </div>
-          <footer className="py-3 px-6 border-t border-[#30363d] bg-[#0d1117] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 font-mono">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-[#00ff00] animate-ping" />
-              <span className="text-[#00ff00]">PAXWA.roblot // TTY1 // ROOT_AUTH</span>
-            </div>
-            <div>
-              <span>SYSTEM_STATUS: <strong className="text-white">OPERATIONAL</strong></span>
-              <span className="mx-2 text-[#30363d]">|</span>
-              <span>TOKEN_LEDGER: <strong className="text-[#00ff00]">jt tokn</strong></span>
-            </div>
-          </footer>
-          <ToastContainer />
-        </div>
+        <AppContent />
       </SupabaseProvider>
     </ErrorBoundary>
   );

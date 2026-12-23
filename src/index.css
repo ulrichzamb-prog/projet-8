@@ -10,13 +10,13 @@
   }
 }
 
-/* Custom terminal scrollbar */
+/* Custom scrollbar for dark terminal look */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #0d1117;
 }
 ::-webkit-scrollbar-thumb {
   background: #30363d;
