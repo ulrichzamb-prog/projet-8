@@ -1,0 +1,6 @@
+{
+  "name": "KITSCMS - Plateforme SaaS & Boîte à Outils Pro",
+  "description": "Tableau de bord SaaS KITSCMS : gestion des crédits, boîte à outils à accès payant et libre, et générateur Flash Compte Pro v2.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
