@@ -26,7 +26,7 @@
     "react_dom": "^19.0.1",
     "react_router_dom": "^6.28.0",
     "react-router-dom": "^6.28.0",
-    "framer_motion": "^12.23.24",
+    "framer-motion": "^12.23.24",
     "lucide_react": "^0.546.0",
     "react_dom_router": "^7.1.1",
     "recharts": "^2.15.0",
